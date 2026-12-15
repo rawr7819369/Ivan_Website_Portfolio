@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "./design-system/tokens.css";
+@import "./design-system/base.css";
+@import "./design-system/components.css";
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-width: 320px;
+    background: var(--color-bg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  button,
+  a {
+    cursor: pointer;
+  }
+  button {
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+  }
+  ::selection {
+    color: var(--color-selection-fg);
+    background: var(--color-selection-bg);
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

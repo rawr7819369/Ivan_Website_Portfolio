@@ -1,0 +1,11 @@
+{
+  "title": "Lord Ivan Johannes Bautista",
+  "description": "Explore IT student Lord Ivan Bautista’s portfolio of software projects, technical skills, research, education, and experience for recruiters and collaborators.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,189 @@
+/* ==========================================================================
+   DESIGN SYSTEM — TOKENS
+   Single source of truth. Every component reads from these variables only.
+   Nothing in the component layer should contain a raw colour, size or shadow.
+   ========================================================================== */
+
+:root {
+  /* ----------------------------------------------------------------------
+     COLOUR — surfaces
+     Four steps of depth. bg < elevated < surface < surface-raised.
+     ---------------------------------------------------------------------- */
+  --color-bg: #09090d;
+  --color-bg-elevated: #111118;
+  --color-surface: #181820;
+  --color-surface-raised: #1c1c26;
+  /* Derived interaction step used for hover fills on dark surfaces. */
+  --color-surface-hover: #20202b;
+
+  /* ----------------------------------------------------------------------
+     COLOUR — brand
+     Primary is the action colour. Secondary is the softer tint for text and
+     borders. Highlight is reserved for the brightest accents and focus rings.
+     ---------------------------------------------------------------------- */
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c4df0; /* derived: primary −4% lightness */
+  --color-primary-active: #6d3fe0; /* derived: primary −8% lightness */
+  --color-secondary: #a78bfa;
+  --color-highlight: #c4b5fd;
+
+  /* ----------------------------------------------------------------------
+     COLOUR — text
+     ---------------------------------------------------------------------- */
+  --color-text: #f5f3ff;
+  --color-text-muted: #a1a1aa;
+  --color-text-dim: #8a8a94; /* small meta labels; ≥4.5:1 on every surface step */
+  --color-on-primary: #0a0812; /* text on a filled purple surface */
+
+  /* ----------------------------------------------------------------------
+     COLOUR — lines, overlays, selection
+     Hairlines are intentionally violet-tinted so they read as part of the
+     lighting rather than as grey dividers.
+     ---------------------------------------------------------------------- */
+  --color-border: rgba(196, 181, 253, 0.14);
+  --color-border-strong: rgba(196, 181, 253, 0.3);
+  --color-border-hover: rgba(196, 181, 253, 0.45);
+  --color-focus: #c4b5fd;
+  --color-overlay: rgba(9, 9, 13, 0.82);
+  --color-selection-bg: #c4b5fd;
+  --color-selection-fg: #09090d;
+
+  /* Tinted fills for purple-washed components. */
+  --color-primary-wash: rgba(139, 92, 246, 0.12);
+  --color-primary-wash-strong: rgba(139, 92, 246, 0.2);
+  --color-primary-border: rgba(139, 92, 246, 0.42);
+  --color-primary-ring: rgba(139, 92, 246, 0.14);
+  --color-highlight-wash: rgba(196, 181, 253, 0.08);
+
+  /* ----------------------------------------------------------------------
+     TYPOGRAPHY
+     Manrope for everything structural, DM Mono for technical labels and
+     metadata, Playfair italic for a single emphasis gesture per screen.
+     ---------------------------------------------------------------------- */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  /* Type scale. Fluid steps are clamped so headings never break a layout. */
+  --text-xs: 0.6875rem; /* 11px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-md: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.375rem; /* 22px */
+  --text-2xl: 1.75rem; /* 28px */
+  --text-3xl: clamp(1.9rem, 2.6vw, 2.5rem);
+  --text-4xl: clamp(2.4rem, 3.6vw, 3.5rem);
+  --text-display: clamp(2.75rem, 6vw, 5.25rem);
+
+  --leading-none: 0.98;
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.005em;
+  --tracking-label: 0.14em;
+  --tracking-wide: 0.06em;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ----------------------------------------------------------------------
+     SPACING — 4px base unit, geometric above 24.
+     ---------------------------------------------------------------------- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+
+  --section-space: clamp(64px, 8vw, 112px);
+  --gutter: clamp(20px, 4vw, 40px);
+  --container: 1280px;
+  --container-narrow: 760px;
+  --nav-height: 72px;
+
+  /* ----------------------------------------------------------------------
+     GRID
+     ---------------------------------------------------------------------- */
+  --grid-columns: 12;
+  --grid-gap: clamp(16px, 2vw, 24px);
+  --grid-gap-wide: clamp(24px, 3.5vw, 40px);
+
+  /* ----------------------------------------------------------------------
+     RADII
+     ---------------------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+
+  /* ----------------------------------------------------------------------
+     ELEVATION — neutral shadows
+     ---------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 12px -6px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+
+  /* ----------------------------------------------------------------------
+     PURPLE LIGHTING — the only sanctioned glow effects
+     Use at most one glow level per component.
+     ---------------------------------------------------------------------- */
+  --glow-soft: 0 10px 32px -14px rgba(139, 92, 246, 0.45);
+  --glow-medium: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 14px 44px -14px rgba(139, 92, 246, 0.5);
+  --glow-strong: 0 0 0 1px rgba(196, 181, 253, 0.4), 0 22px 64px -18px rgba(139, 92, 246, 0.6);
+
+  /* Ambient washes. Applied to page shells, never to individual cards. */
+  --light-top: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(139, 92, 246, 0.16), transparent 70%);
+  --light-corner: radial-gradient(circle at 82% 4%, rgba(139, 92, 246, 0.1), transparent 42%);
+  --light-card: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14), transparent 68%);
+
+  /* ----------------------------------------------------------------------
+     MOTION
+     ---------------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+
+  /* ----------------------------------------------------------------------
+     Z-INDEX
+     ---------------------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 40;
+  --z-overlay: 60;
+  --z-skip: 80;
+}
+
+/* Breakpoints are declared as tokens for reference and applied literally in
+   media queries (custom properties cannot be used in media conditions):
+     sm  480px   → large phones
+     md  768px   → tablets, nav collapses below this
+     lg  1024px  → small laptops, two-column layouts engage
+     xl  1280px  → full container width
+*/
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 80px;
+  }
+}

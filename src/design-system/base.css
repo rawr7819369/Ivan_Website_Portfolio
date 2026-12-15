@@ -1,0 +1,261 @@
+/* ==========================================================================
+   DESIGN SYSTEM — BASE
+   Scoped to .ds so the system can be dropped next to the current pages
+   without leaking element styles into them.
+   ========================================================================== */
+
+.ds {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image: var(--light-top);
+  background-repeat: no-repeat;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-body);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ds ::selection {
+  color: var(--color-selection-fg);
+  background: var(--color-selection-bg);
+}
+
+/* One focus treatment for the whole system: a 2px violet outline with an
+   offset that clears the element's own radius. */
+.ds :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Route changes move focus to the main landmark for screen readers; the
+   landmark itself never draws a ring. */
+.ds main:focus,
+.ds main:focus-visible {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   TYPOGRAPHY HIERARCHY
+   -------------------------------------------------------------------------- */
+
+.ds-display,
+.ds-h1,
+.ds-h2,
+.ds-h3,
+.ds-h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.ds-display {
+  font-size: var(--text-display);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.ds-h1 {
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.ds-h2 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.ds-h3 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
+}
+
+.ds-h4 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-body);
+}
+
+/* The single emphasis gesture: italic serif inside a heading. */
+.ds-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  color: var(--color-highlight);
+}
+
+.ds-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  text-wrap: pretty;
+}
+
+.ds-body {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  text-wrap: pretty;
+}
+
+.ds-small {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Technical label — mono, uppercase, wide tracking. Used for eyebrows,
+   metadata, table headers and anything that should read as a system value. */
+.ds-label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Same voice as .ds-label but for running technical text (dates, stacks). */
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT
+   -------------------------------------------------------------------------- */
+
+.ds-container {
+  width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+.ds-container--narrow {
+  width: min(var(--container-narrow), calc(100% - (var(--gutter) * 2)));
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* Column spans. .ds-col-3 and .ds-col-4 fold to 6 at 1023px and to full
+   width at 767px; .ds-col-6 and .ds-col-8 go straight to full width. */
+.ds-col-3 { grid-column: span 3; }
+.ds-col-4 { grid-column: span 4; }
+.ds-col-6 { grid-column: span 6; }
+.ds-col-8 { grid-column: span 8; }
+.ds-col-12 { grid-column: span 12; }
+
+@media (max-width: 1023px) {
+  .ds-col-3,
+  .ds-col-4 {
+    grid-column: span 6;
+  }
+
+  .ds-col-8 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 767px) {
+  .ds-col-3,
+  .ds-col-4,
+  .ds-col-6,
+  .ds-col-8 {
+    grid-column: span 12;
+  }
+}
+
+.ds-hero {
+  padding-block: clamp(56px, 9vw, 104px) clamp(48px, 7vw, 88px);
+}
+
+.ds-section {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--color-border);
+}
+
+.ds-section:first-of-type {
+  border-top: 0;
+}
+
+.ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   SURFACES
+   -------------------------------------------------------------------------- */
+
+.ds-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.ds-surface--raised {
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+.ds-surface--quiet {
+  background: var(--color-bg-elevated);
+  border-color: transparent;
+}
+
+/* Hairline rule used between list rows and around metadata blocks. */
+.ds-rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION — one global opt-out for the system.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds *,
+  .ds *::before,
+  .ds *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
