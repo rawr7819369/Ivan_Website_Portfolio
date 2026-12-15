@@ -4,15 +4,12 @@
 # ---------------------------------------------------------------------------
 # Images & Graphics
 # ---------------------------------------------------------------------------
-*.png                filter=lfs diff=lfs merge=lfs -text
-*.jpg                filter=lfs diff=lfs merge=lfs -text
-*.jpeg               filter=lfs diff=lfs merge=lfs -text
-*.gif                filter=lfs diff=lfs merge=lfs -text
-*.bmp                filter=lfs diff=lfs merge=lfs -text
-*.tiff               filter=lfs diff=lfs merge=lfs -text
-*.tif                filter=lfs diff=lfs merge=lfs -text
-*.ico                filter=lfs diff=lfs merge=lfs -text
-*.webp               filter=lfs diff=lfs merge=lfs -text
+# Web image formats are intentionally NOT tracked by LFS. They are imported by
+# the app (src/assets/*.webp) and served from public/, so they must be real
+# bytes in the repository. When these were LFS pointers, hosts that do not
+# hydrate LFS during the build (e.g. Vercel) shipped 130-byte pointer files as
+# .webp, and every <img> showed a broken-image icon and its alt text.
+# Design source files are never bundled, so they stay on LFS.
 *.psd                filter=lfs diff=lfs merge=lfs -text
 *.ai                 filter=lfs diff=lfs merge=lfs -text
 *.sketch             filter=lfs diff=lfs merge=lfs -text
