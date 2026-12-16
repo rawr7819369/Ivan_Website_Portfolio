@@ -312,3 +312,8 @@ The `.figma/make/` scripts are for Figma Make and Code Layers. They need the
 
 Keep this folder committed — Figma Make reuses it to boot the preview without
 setting the project up again.
+
+
+git add .
+git commit -m "Fix cursor trail effect in production"
+git push

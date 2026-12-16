@@ -3075,17 +3075,15 @@
   opacity: 0.88;
 }
 
+/* Touch-only devices have no hovering pointer, so the layer is pointless. */
 @media (hover: none) and (pointer: coarse) {
   .ds-cursor-trail {
     display: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ds-cursor-trail {
-    display: none;
-  }
-}
+/* Reduced motion keeps the layer but the component paints a single still glow
+   instead of the animated ribbon and embers, so nothing moves on its own. */
 
 @media print {
   .ds-cursor-trail {

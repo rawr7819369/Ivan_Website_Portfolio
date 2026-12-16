@@ -62,8 +62,10 @@ function makeGlow(highlight: Rgb, primary: Rgb) {
 
 /**
  * A global, decorative cursor trail. It renders to one fixed canvas so mouse
- * movement never touches React state or the DOM tree. Touch input, reduced
- * motion, and idle pointers produce nothing.
+ * movement never touches React state or the DOM tree. Touch input and idle
+ * pointers produce nothing. With `prefers-reduced-motion: reduce` the layer
+ * stays visible but paints a single still glow that tracks the pointer, with no
+ * ribbon, embers, or animation loop.
  */
 export default function CursorTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -110,12 +112,29 @@ export default function CursorTrail() {
       compact = tabletQuery.matches;
       maxParticles = compact ? 80 : 150;
       context.clearRect(0, 0, width, height);
+      // Resizing wipes the canvas; repaint the still glow if it was showing.
+      if (reduced && smooth.ready) drawStatic();
     };
 
     const drawGlow = (x: number, y: number, size: number, alpha: number) => {
       if (alpha <= 0 || size <= 0) return;
       context.globalAlpha = Math.min(1, alpha);
       context.drawImage(glow, x - size / 2, y - size / 2, size, size);
+    };
+
+    /**
+     * Reduced-motion rendering: one still glow pinned to the pointer. It is
+     * painted on demand from the pointer event, so no animation frame runs and
+     * nothing drifts, trails, or fades on its own.
+     */
+    const drawStatic = () => {
+      const scale = compact ? 0.84 : 1;
+      context.clearRect(0, 0, width, height);
+      context.globalCompositeOperation = "source-over";
+      drawGlow(pointer.x, pointer.y, 64 * scale, 0.16);
+      drawGlow(pointer.x, pointer.y, 30 * scale, 0.3);
+      drawGlow(pointer.x, pointer.y, 12 * scale, 0.55);
+      context.globalAlpha = 1;
     };
 
     const stop = () => {
@@ -272,12 +291,27 @@ export default function CursorTrail() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (reduced || event.pointerType === "touch") return;
+      if (event.pointerType === "touch") return;
 
       const x = event.clientX;
       const y = event.clientY;
       const dx = x - pointer.x;
       const dy = y - pointer.y;
+
+      pointer.x = x;
+      pointer.y = y;
+      pointer.lastMove = performance.now();
+
+      // Reduced motion: a still glow pinned to the pointer. No ribbon, embers,
+      // or animation frame, so nothing moves on its own.
+      if (reduced) {
+        smooth.x = x;
+        smooth.y = y;
+        smooth.ready = true;
+        canvas.classList.add("is-active");
+        drawStatic();
+        return;
+      }
 
       if (!smooth.ready) {
         // The first event has no meaningful velocity: the pointer origin is
@@ -290,15 +324,16 @@ export default function CursorTrail() {
         pointer.speed = Math.hypot(dx, dy);
       }
 
-      pointer.x = x;
-      pointer.y = y;
-      pointer.lastMove = performance.now();
-
       start();
     };
 
     const onBlur = () => {
       pointer.lastMove = performance.now() - IDLE_MS;
+      // Nothing animates in reduced-motion mode, so hide the still glow.
+      if (reduced) {
+        canvas.classList.remove("is-active");
+        context.clearRect(0, 0, width, height);
+      }
     };
 
     const onVisibility = () => {
@@ -307,7 +342,9 @@ export default function CursorTrail() {
 
     const onMotionChange = () => {
       reduced = motionQuery.matches;
-      if (reduced) stop();
+      stop();
+      // Re-anchor the smoothing so switching modes cannot jump the glow.
+      smooth.ready = false;
     };
 
     resize();
