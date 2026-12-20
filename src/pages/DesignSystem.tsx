@@ -328,7 +328,7 @@ export default function DesignSystem() {
               </div>
             </div>
 
-            <Demo title="Grid" note="12 columns · gutter clamp(16–24px) · container 1280px" column>
+            <Demo title="Grid" note="12 columns · full-bleed gutter clamp(16–48px) · container 100%" column>
               <div className="ds-grid-demo" aria-hidden="true">
                 {Array.from({ length: 12 }, (_, index) => (
                   <span key={index} />
@@ -336,8 +336,8 @@ export default function DesignSystem() {
               </div>
               <Spec
                 rows={[
-                  ["--container", "1280px", "Wide content, gutters at clamp(20–40px)"],
-                  ["--container-narrow", "760px", "Long-form text and single columns"],
+                  ["--container", "100%", "Full-bleed shell; gutters at clamp(16–48px)"],
+                  ["--container-narrow", "100%", "Full width; long-form copy capped by ch"],
                   ["--grid-gap", "16–24px", "Default column gap"],
                   ["--grid-gap-wide", "24–40px", "Editorial two-column layouts"],
                 ]}
@@ -689,8 +689,8 @@ export default function DesignSystem() {
           <div className="ds-stack" style={{ gap: "var(--space-6)" }}>
             <Spec
               rows={[
-                ["≥ 1280px", "Full container", "Two-column editorial grids, split section headings"],
-                ["1024–1279px", "Fluid", "Gutters shrink to clamp(20–40px)"],
+                ["≥ 1280px", "Full-bleed", "Edge-to-edge grids, viewport-height heroes"],
+                ["1024–1279px", "Fluid", "Gutters flow at clamp(16–48px)"],
                 ["768–1023px", "Two columns", "Split headings stack, footer becomes one column"],
                 ["< 768px", "Single column", "Nav collapses to a panel, cards stack, type steps down"],
               ]}

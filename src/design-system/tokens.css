@@ -110,10 +110,12 @@
   --space-11: 96px;
   --space-12: 128px;
 
-  --section-space: clamp(64px, 8vw, 112px);
-  --gutter: clamp(20px, 4vw, 40px);
-  --container: 1280px;
-  --container-narrow: 760px;
+  --section-space: clamp(72px, 10svh, 128px);
+  --gutter: clamp(16px, 2.4vw, 48px);
+  /* Full-bleed shell: the page uses the whole viewport, with readable copy
+     constrained by ch-based measures instead of a global container width. */
+  --container: 100%;
+  --container-narrow: 100%;
   --nav-height: 72px;
 
   /* ----------------------------------------------------------------------
@@ -179,7 +181,7 @@
      sm  480px   → large phones
      md  768px   → tablets, nav collapses below this
      lg  1024px  → small laptops, two-column layouts engage
-     xl  1280px  → full container width
+     xl  1280px  → full-bleed layout
 */
 
 @media (min-width: 768px) {
