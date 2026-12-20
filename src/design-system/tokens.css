@@ -21,11 +21,11 @@
      Primary is the action colour. Secondary is the softer tint for text and
      borders. Highlight is reserved for the brightest accents and focus rings.
      ---------------------------------------------------------------------- */
-  --color-primary: #8b5cf6;
-  --color-primary-hover: #7c4df0; /* derived: primary −4% lightness */
-  --color-primary-active: #6d3fe0; /* derived: primary −8% lightness */
-  --color-secondary: #a78bfa;
-  --color-highlight: #c4b5fd;
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c; /* derived: primary −4% lightness */
+  --color-primary-active: #9f1239; /* derived: primary −8% lightness */
+  --color-secondary: #fb7185;
+  --color-highlight: #fda4af;
 
   /* ----------------------------------------------------------------------
      COLOUR — text
@@ -33,27 +33,27 @@
   --color-text: #f5f3ff;
   --color-text-muted: #a1a1aa;
   --color-text-dim: #8a8a94; /* small meta labels; ≥4.5:1 on every surface step */
-  --color-on-primary: #0a0812; /* text on a filled purple surface */
+  --color-on-primary: #fff5f6; /* text on a filled crimson surface */
 
   /* ----------------------------------------------------------------------
      COLOUR — lines, overlays, selection
-     Hairlines are intentionally violet-tinted so they read as part of the
+     Hairlines are intentionally rose-tinted so they read as part of the
      lighting rather than as grey dividers.
      ---------------------------------------------------------------------- */
-  --color-border: rgba(196, 181, 253, 0.14);
-  --color-border-strong: rgba(196, 181, 253, 0.3);
-  --color-border-hover: rgba(196, 181, 253, 0.45);
-  --color-focus: #c4b5fd;
+  --color-border: rgba(253, 164, 175, 0.14);
+  --color-border-strong: rgba(253, 164, 175, 0.3);
+  --color-border-hover: rgba(253, 164, 175, 0.48);
+  --color-focus: #fda4af;
   --color-overlay: rgba(9, 9, 13, 0.82);
-  --color-selection-bg: #c4b5fd;
+  --color-selection-bg: #fda4af;
   --color-selection-fg: #09090d;
 
-  /* Tinted fills for purple-washed components. */
-  --color-primary-wash: rgba(139, 92, 246, 0.12);
-  --color-primary-wash-strong: rgba(139, 92, 246, 0.2);
-  --color-primary-border: rgba(139, 92, 246, 0.42);
-  --color-primary-ring: rgba(139, 92, 246, 0.14);
-  --color-highlight-wash: rgba(196, 181, 253, 0.08);
+  /* Tinted fills for crimson-washed components. */
+  --color-primary-wash: rgba(225, 29, 72, 0.12);
+  --color-primary-wash-strong: rgba(225, 29, 72, 0.2);
+  --color-primary-border: rgba(225, 29, 72, 0.42);
+  --color-primary-ring: rgba(225, 29, 72, 0.14);
+  --color-highlight-wash: rgba(253, 164, 175, 0.08);
 
   /* ----------------------------------------------------------------------
      TYPOGRAPHY
@@ -143,17 +143,17 @@
   --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.85);
 
   /* ----------------------------------------------------------------------
-     PURPLE LIGHTING — the only sanctioned glow effects
+     CRIMSON LIGHTING — the only sanctioned glow effects
      Use at most one glow level per component.
      ---------------------------------------------------------------------- */
-  --glow-soft: 0 10px 32px -14px rgba(139, 92, 246, 0.45);
-  --glow-medium: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 14px 44px -14px rgba(139, 92, 246, 0.5);
-  --glow-strong: 0 0 0 1px rgba(196, 181, 253, 0.4), 0 22px 64px -18px rgba(139, 92, 246, 0.6);
+  --glow-soft: 0 10px 32px -14px rgba(225, 29, 72, 0.5);
+  --glow-medium: 0 0 0 1px rgba(225, 29, 72, 0.4), 0 14px 44px -14px rgba(225, 29, 72, 0.55);
+  --glow-strong: 0 0 0 1px rgba(253, 164, 175, 0.42), 0 22px 64px -18px rgba(225, 29, 72, 0.65);
 
   /* Ambient washes. Applied to page shells, never to individual cards. */
-  --light-top: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(139, 92, 246, 0.16), transparent 70%);
-  --light-corner: radial-gradient(circle at 82% 4%, rgba(139, 92, 246, 0.1), transparent 42%);
-  --light-card: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14), transparent 68%);
+  --light-top: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(225, 29, 72, 0.17), transparent 70%);
+  --light-corner: radial-gradient(circle at 82% 4%, rgba(225, 29, 72, 0.11), transparent 42%);
+  --light-card: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.14), transparent 68%);
 
   /* ----------------------------------------------------------------------
      MOTION

@@ -83,9 +83,9 @@ const palette = [
   { name: "Background", token: "--color-bg", value: "#09090D" },
   { name: "Secondary background", token: "--color-bg-elevated", value: "#111118" },
   { name: "Surface", token: "--color-surface", value: "#181820" },
-  { name: "Primary purple", token: "--color-primary", value: "#8B5CF6" },
-  { name: "Secondary purple", token: "--color-secondary", value: "#A78BFA" },
-  { name: "Highlight", token: "--color-highlight", value: "#C4B5FD" },
+  { name: "Primary crimson", token: "--color-primary", value: "#E11D48" },
+  { name: "Secondary crimson", token: "--color-secondary", value: "#FB7185" },
+  { name: "Highlight", token: "--color-highlight", value: "#FDA4AF" },
   { name: "Primary text", token: "--color-text", value: "#F5F3FF" },
   { name: "Secondary text", token: "--color-text-muted", value: "#A1A1AA" },
 ];
@@ -178,7 +178,7 @@ export default function DesignSystem() {
           </p>
 
           <h1 className="ds-display" style={{ marginTop: "var(--space-5)", maxWidth: "18ch" }}>
-            A quiet, purple-lit system for <span className="ds-em">serious</span> work.
+            A quiet, crimson-lit system for <span className="ds-em">serious</span> work.
           </h1>
 
           <p className="ds-lead" style={{ marginTop: "var(--space-5)" }}>
@@ -212,7 +212,7 @@ export default function DesignSystem() {
           />
 
           <div className="ds-stack" style={{ gap: "var(--space-6)" }}>
-            <Demo title="Colour palette" note="Four surface steps, three purple steps, two text steps." column>
+            <Demo title="Colour palette" note="Four surface steps, three crimson steps, two text steps." column>
               <div className="ds-grid">
                 {palette.map((entry) => (
                   <div className="ds-col-3" key={entry.token}>
@@ -221,9 +221,9 @@ export default function DesignSystem() {
                 ))}
               </div>
               <p className="ds-small">
-                Hairlines use <code className="ds-mono">rgba(196,181,253,0.14)</code>, a violet tint rather than grey, so
+                Hairlines use <code className="ds-mono">rgba(253,164,175,0.14)</code>, a rose tint rather than grey, so
                 rules read as part of the lighting. Interaction steps are derived: primary hover{" "}
-                <code className="ds-mono">#7C4DF0</code>, active <code className="ds-mono">#6D3FE0</code>.
+                <code className="ds-mono">#BE123C</code>, active <code className="ds-mono">#9F1239</code>.
               </p>
             </Demo>
 
@@ -301,7 +301,7 @@ export default function DesignSystem() {
               </div>
 
               <div className="ds-col-6">
-                <Demo title="Purple lighting" note="Maximum one glow level per component" column>
+                <Demo title="Crimson lighting" note="Maximum one glow level per component" column>
                   <div className="ds-elev-grid">
                     <div className="ds-elev-item">
                       <span className="ds-elev-box ds-light-top" />
@@ -606,7 +606,7 @@ export default function DesignSystem() {
                   ["Height", "72 / 80px", "Mobile / desktop"],
                   ["Bar", "3-column grid", "Mark · links · action"],
                   ["Blur", "18px", "Over 82% opaque background"],
-                  ["Active", "Dot under label", "4px, primary purple"],
+                  ["Active", "Dot under label", "4px, primary crimson"],
                   ["Mobile", "Panel", "Links collapse into a full-width sheet"],
                 ]}
               />
@@ -621,7 +621,7 @@ export default function DesignSystem() {
             index="03"
             label="States"
             title="Four states, defined once."
-            description="Every interactive element inherits the same behaviour: a small lift on hover, a settled press, and one violet focus ring."
+            description="Every interactive element inherits the same behaviour: a small lift on hover, a settled press, and one rose focus ring."
           />
 
           <div className="ds-stack" style={{ gap: "var(--space-6)" }}>
@@ -652,7 +652,7 @@ export default function DesignSystem() {
             <Spec
               rows={[
                 ["Hover", "translateY(-2px)", "Primary and secondary only; ghost and text shift colour instead"],
-                ["Hover · glow", "--glow-soft", "One purple shadow; never combined with a second glow"],
+                ["Hover · glow", "--glow-soft", "One crimson shadow; never combined with a second glow"],
                 ["Active", "translateY(0)", "Background drops one shade, shadow removed"],
                 ["Focus", "2px solid", "--color-focus at 3px offset; never removed"],
                 ["Disabled", "opacity 0.4", "Pointer events off, no transform or shadow"],

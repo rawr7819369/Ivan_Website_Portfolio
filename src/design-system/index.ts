@@ -8,6 +8,8 @@ export { default as ContactLink } from "./ContactLink";
 export type { ContactLinkProps } from "./ContactLink";
 export { default as Footer } from "./Footer";
 export type { FooterColumn, FooterProps } from "./Footer";
+export { default as HeroPortrait } from "./HeroPortrait";
+export type { HeroPortraitProps } from "./HeroPortrait";
 export { default as Monogram } from "./Monogram";
 export type { MonogramProps } from "./Monogram";
 export { default as NavBar } from "./NavBar";

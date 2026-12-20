@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   Button,
   Footer,
+  HeroPortrait,
   NavBar,
-  Orb,
   ProjectCard,
   Reveal,
   SectionHeading,
@@ -12,6 +12,7 @@ import {
 } from "../design-system";
 import { contact, projects } from "../data/profile";
 import { footerColumns, navItems, socialProfiles } from "../data/site";
+import heroPortrait from "../assets/hero-portrait.webp";
 
 const featuredSlugs = ["tipro-file", "clinic-security", "estilo"];
 
@@ -39,6 +40,8 @@ const expertise = [
 ];
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     document.title = `${contact.name} · Information Technology Student`;
   }, []);
@@ -60,7 +63,7 @@ export default function Home() {
 
       <main id="main" tabIndex={-1}>
         {/* ---------------------------------------------------------------- */}
-        <section className="ds-home-hero ds-container">
+        <section className="ds-home-hero ds-container" ref={heroRef}>
           <div className="ds-home-hero__copy">
             <p className="ds-eyebrow">
               <span className="ds-eyebrow__dot" aria-hidden="true" />
@@ -92,7 +95,11 @@ export default function Home() {
             <SocialLinks className="ds-home-hero__socials" />
           </div>
 
-          <Orb />
+          <HeroPortrait
+            src={heroPortrait}
+            alt={`Portrait of ${contact.name}, wearing a black suit`}
+            boundsRef={heroRef}
+          />
 
           <div className="ds-home-hero__meta">
             <span className="ds-status">

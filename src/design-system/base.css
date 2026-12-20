@@ -6,6 +6,9 @@
 
 .ds {
   min-height: 100vh;
+  /* Blurred lighting layers may bleed past their stage; clip the horizontal
+     ink overflow without creating a scroll container (sticky nav stays put). */
+  overflow-x: clip;
   background-color: var(--color-bg);
   background-image: var(--light-top);
   background-repeat: no-repeat;
@@ -24,7 +27,7 @@
   background: var(--color-selection-bg);
 }
 
-/* One focus treatment for the whole system: a 2px violet outline with an
+/* One focus treatment for the whole system: a 2px rose outline with an
    offset that clears the element's own radius. */
 .ds :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--color-focus);
